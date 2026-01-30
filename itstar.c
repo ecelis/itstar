@@ -202,7 +202,7 @@ int main(int argc,char **argv)
 		opentape(tape,0,0);	/* open tape */
 		changedir();		/* change directory */
 		posnbot();		/* rewind */
-		listfiles();		/* list files */
+		listfiles(argc,argv);		/* list files */
 	}
 	else /*if(extract)*/ {		/* extract files from tape */
 		if(argc!=0) usage(1);	/* should we handle filenames?  soon */
