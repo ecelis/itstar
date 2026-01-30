@@ -43,7 +43,7 @@
 	prev=0;
 
 static FILE *out;
-static void outwrd();
+static void outwrd(void);
 static int outcnt;	/* # chars saved in OUTBUF */
 static char outbuf[5+1];  /* chars written since last word boundary */
 			/* +1 is for char from PREV */

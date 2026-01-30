@@ -36,13 +36,17 @@
 #include "itstar.h"
 
 FILE *zopen(char *);
-void nomem();
 
 static FILE *dir;
 
-static int eat(char c), string(), number();
-static void file(), punt(), numhuge(), subhuge();
-static time_t valhuge();
+static int eat(char c);
+static int string(char *buf,int n);
+static int number(void);
+static void file(char *dirname);
+static void punt(void);
+static void numhuge(char *p,int n);
+static void subhuge(char *a,char *b,int n);
+static time_t valhuge(char *p,int n);
 
 extern char dev[7], ufd[7], fn1[7], fn2[7], author[7],
 	lufd[7], lfn1[7], lfn2[7];

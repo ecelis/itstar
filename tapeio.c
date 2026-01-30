@@ -88,11 +88,12 @@ struct mtop { int mt_op; int mt_count; };
 /* default tape density */
 #define BPI 1600
 
-void nomem();
-
-static void doread(), dowrite(), sendcode(), getrc();
-static int response(), doioctl();
-void tapemark();
+static void doread(int handle,char *buf,int len);
+static void dowrite(int handle,char *buf,int len);
+static void sendcode(int halfword);
+static void getrc(void);
+static int response(void);
+static int doioctl(struct mtop *op);
 
 static char *tape;	/* tape filename */
 

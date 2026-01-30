@@ -40,8 +40,6 @@
 
 #define ZCAT "/bin/zcat"
 
-void nomem();
-
 static void uncompress(char *file);
 
 /* open a file for input, uncompressing it if needed, return NULL on failure */

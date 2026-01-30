@@ -55,11 +55,18 @@ int seven_track = 0;		/* NZ to write 7-track tape images */
 int big_endian = 0;		/* NZ to read big endian record length */
 int old_header = 0;		/* NZ to limit file header to six words */
 
-static void usage(), itsname(), extitsname(), changedir();
-static void addfiles(), addfile(), listfiles(), listfile(),
-	extfiles(), extfile();
+
 static void scantape(int argc,char **argv,void (*process)());
-void save(), weenixname(), nomem();
+static void usage(int rc);
+static void itsname(char *p);
+static void extitsname(char *f,char *ufd,char *fn1,char *fn2);
+static void changedir(void);
+static void addfiles(int argc,char **argv);
+static void addfile(int argc,char **argv,char *f);
+static void listfiles(int argc,char **argv);
+static void listfile(void);
+static void extfiles(int argc,char **argv);
+static void extfile(void);
 void writevolhdr(void);
 void outsix(char *s);
 void insix(char *s);
@@ -179,7 +186,7 @@ int main(int argc,char **argv)
 	if(append) {			/* append to existing tape */
 		opentape(tape,0,1);	/* open tape */
 		changedir();		/* change directory */
-		posneot(1);		/* space to EOT */
+		posneot();		/* space to EOT */
 		resetbuf();		/* start a new record */
 		addfiles(argc,argv);	/* add files onto end */
 	}
