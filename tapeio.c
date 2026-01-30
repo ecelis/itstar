@@ -82,6 +82,7 @@ struct mtop { int mt_op; int mt_count; };
 #endif
 
 #include "tapsrv.h"	/* get TAPESRV command opcodes */
+#include "itstar.h"
 
 /* default tape drive device name */
 #define TAPE "/dev/nrmt0"
@@ -258,7 +259,7 @@ void opentape(char *name,int create,int writable)
 }
 
 /* close the tape drive */
-void closetape()
+void closetape(void)
 {
 	if(waccess) {			/* opened for create/append */
 		tapemark();		/* add one more tape mark */
@@ -282,7 +283,7 @@ void closetape()
 }
 
 /* rewind tape */
-void posnbot()
+void posnbot(void)
 {
 	if(tapesock) {			/* MTS tape server */
 		sendcode(TS_REW);	/* cmd=$CONTROL *TAPE* REW */
@@ -303,7 +304,7 @@ void posnbot()
 }
 
 /* position tape at EOT (between the two tape marks) */
-void posneot()
+void posneot(void)
 {
 	if(tapesock) {			/* MTS tape server */
 		sendcode(TS_EOT);	/* cmd=go to LEOT */
@@ -338,7 +339,7 @@ void posneot()
 	}
 }
 
-unsigned long getlen()
+unsigned long getlen(void)
 {
 	unsigned char byte[4];		/* 32 bits for length field(s) */
 	unsigned long l;		/* at least 32 bits */
@@ -446,7 +447,7 @@ void putrec(char *buf,int len)
 }
 
 /* write a tape mark */
-void tapemark()
+void tapemark(void)
 {
 	static char zero[4]={ 0, 0, 0, 0 };
 
@@ -503,7 +504,7 @@ static void sendcode(int halfword)
 }
 
 /* get return code from MTS tape server, punt if bad */
-static void getrc()
+static void getrc(void)
 {
 	char rc[1];
 	doread(tapefd,rc,1);
@@ -514,7 +515,7 @@ static void getrc()
 }
 
 /* get response from "rmt" server */
-static int response()
+static int response(void)
 {
 	char c, rc;
 	int n;
